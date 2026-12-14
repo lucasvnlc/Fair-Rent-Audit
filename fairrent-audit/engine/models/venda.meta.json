@@ -1,0 +1,232 @@
+{
+  "version": "1.0.0+venda.20261109",
+  "finalidade": "venda",
+  "trained_at": "2026-11-09T00:56:51+00:00",
+  "data_source": "synthetic",
+  "n_train": 11200,
+  "n_valid": 2800,
+  "features": [
+    "area_util",
+    "quartos",
+    "suites",
+    "banheiros",
+    "vagas_garagem",
+    "andar",
+    "tem_elevador",
+    "idade_predio",
+    "condominio_rel",
+    "tipo_casa",
+    "latitude",
+    "longitude",
+    "dist_centro_km",
+    "dist_metro_km",
+    "dist_avenida_km"
+  ],
+  "target": "ln(preco_por_m2)",
+  "sigma": 0.08207,
+  "sigma_std": 0.10156,
+  "metrics": {
+    "r2_log": 0.8766,
+    "mae_per_m2": 862.33,
+    "mape_pct": 7.38,
+    "share_within_10pct": 0.7525,
+    "best_iteration": 528
+  },
+  "feature_ranges": {
+    "area_util": [
+      26.0,
+      677.0
+    ],
+    "quartos": [
+      0.0,
+      6.0
+    ],
+    "suites": [
+      0.0,
+      5.0
+    ],
+    "banheiros": [
+      1.0,
+      7.0
+    ],
+    "vagas_garagem": [
+      0.0,
+      8.0
+    ],
+    "andar": [
+      0.0,
+      30.0
+    ],
+    "tem_elevador": [
+      0.0,
+      1.0
+    ],
+    "idade_predio": [
+      0.0,
+      70.0
+    ],
+    "condominio_rel": [
+      0.0,
+      2.432021103896104
+    ],
+    "tipo_casa": [
+      0.0,
+      1.0
+    ],
+    "latitude": [
+      -23.640831,
+      -23.477625
+    ],
+    "longitude": [
+      -46.736559,
+      -46.552483
+    ],
+    "dist_centro_km": [
+      0.022683138893988795,
+      10.998016987804796
+    ],
+    "dist_metro_km": [
+      0.005475381703489481,
+      3.2039421973081836
+    ],
+    "dist_avenida_km": [
+      4.1536885398293273e-05,
+      6.559242159424328
+    ]
+  },
+  "reference": {
+    "by_bairro": {
+      "butanta": {
+        "nome": "Butantã",
+        "n": 779,
+        "area_mediana": 85.0,
+        "vagas_media": 1.858793324775353,
+        "idade_mediana": 17.0,
+        "condo_m2_mediana": 10.0,
+        "preco_m2_mediano": 9597.014925373134
+      },
+      "centro": {
+        "nome": "Centro",
+        "n": 1136,
+        "area_mediana": 68.0,
+        "vagas_media": 1.2904929577464788,
+        "idade_mediana": 17.0,
+        "condo_m2_mediana": 10.161290322580646,
+        "preco_m2_mediano": 7160.246913580248
+      },
+      "higienopolis": {
+        "nome": "Higienópolis",
+        "n": 777,
+        "area_mediana": 68.0,
+        "vagas_media": 1.3217503217503217,
+        "idade_mediana": 18.0,
+        "condo_m2_mediana": 12.647058823529411,
+        "preco_m2_mediano": 12571.42857142857
+      },
+      "itaim-bibi": {
+        "nome": "Itaim Bibi",
+        "n": 1186,
+        "area_mediana": 72.0,
+        "vagas_media": 1.4283305227655987,
+        "idade_mediana": 17.0,
+        "condo_m2_mediana": 16.19047619047619,
+        "preco_m2_mediano": 17225.352112676057
+      },
+      "lapa": {
+        "nome": "Lapa",
+        "n": 828,
+        "area_mediana": 78.0,
+        "vagas_media": 1.6014492753623188,
+        "idade_mediana": 17.0,
+        "condo_m2_mediana": 9.298245614035087,
+        "preco_m2_mediano": 8885.62091503268
+      },
+      "moema": {
+        "nome": "Moema",
+        "n": 1143,
+        "area_mediana": 71.0,
+        "vagas_media": 1.4750656167979002,
+        "idade_mediana": 17.0,
+        "condo_m2_mediana": 14.5512082853855,
+        "preco_m2_mediano": 15860.0
+      },
+      "mooca": {
+        "nome": "Mooca",
+        "n": 841,
+        "area_mediana": 79.0,
+        "vagas_media": 1.7705112960760998,
+        "idade_mediana": 18.0,
+        "condo_m2_mediana": 8.627450980392156,
+        "preco_m2_mediano": 8284.48275862069
+      },
+      "perdizes": {
+        "nome": "Perdizes",
+        "n": 1006,
+        "area_mediana": 71.0,
+        "vagas_media": 1.497017892644135,
+        "idade_mediana": 16.0,
+        "condo_m2_mediana": 11.7929582854956,
+        "preco_m2_mediano": 11436.3497993635
+      },
+      "pinheiros": {
+        "nome": "Pinheiros",
+        "n": 1312,
+        "area_mediana": 75.0,
+        "vagas_media": 1.544969512195122,
+        "idade_mediana": 16.0,
+        "condo_m2_mediana": 13.582576286978803,
+        "preco_m2_mediano": 14718.529929577464
+      },
+      "santana": {
+        "nome": "Santana",
+        "n": 884,
+        "area_mediana": 77.0,
+        "vagas_media": 1.6843891402714932,
+        "idade_mediana": 17.0,
+        "condo_m2_mediana": 9.23076923076923,
+        "preco_m2_mediano": 8625.5081300813
+      },
+      "saude": {
+        "nome": "Saúde",
+        "n": 774,
+        "area_mediana": 78.0,
+        "vagas_media": 1.686046511627907,
+        "idade_mediana": 17.0,
+        "condo_m2_mediana": 9.240506329113924,
+        "preco_m2_mediano": 9078.63577863578
+      },
+      "tatuape": {
+        "nome": "Tatuapé",
+        "n": 1088,
+        "area_mediana": 78.5,
+        "vagas_media": 1.6130514705882353,
+        "idade_mediana": 17.0,
+        "condo_m2_mediana": 10.25,
+        "preco_m2_mediano": 9900.233566900233
+      },
+      "vila-madalena": {
+        "nome": "Vila Madalena",
+        "n": 1000,
+        "area_mediana": 74.5,
+        "vagas_media": 1.616,
+        "idade_mediana": 16.0,
+        "condo_m2_mediana": 12.68041237113402,
+        "preco_m2_mediano": 13913.505747126437
+      },
+      "vila-mariana": {
+        "nome": "Vila Mariana",
+        "n": 1246,
+        "area_mediana": 72.0,
+        "vagas_media": 1.5634028892455858,
+        "idade_mediana": 17.0,
+        "condo_m2_mediana": 12.133333333333333,
+        "preco_m2_mediano": 11941.577825159915
+      }
+    },
+    "global": {
+      "condo_m2_mediana": 11.5,
+      "area_mediana": 74.0
+    }
+  },
+  "train_seconds": 0.8
+}
