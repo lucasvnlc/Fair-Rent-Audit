@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FairRent Audit</title>
+  <meta name="description" content="Descubra se o preço de um imóvel está justo e veja, fator por fator, o que sobe ou baixa o valor do m².">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/assets/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/app.css?v=mw8k51xg">
+</head>
+<body>
+  <a class="skip" href="#resultados">Ir para os resultados</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="FairRent Audit, página inicial">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--ink)"/>
+        <rect x="5" y="14.5" width="22" height="3" rx="1.5" fill="var(--surface)" fill-opacity=".28"/>
+        <rect x="15" y="9" width="2" height="14" rx="1" fill="var(--surface)"/>
+        <circle cx="22.5" cy="16" r="4" fill="var(--good)" stroke="var(--ink)" stroke-width="2"/>
+      </svg>
+      <span>FairRent Audit</span>
+    </a>
+
+    <div class="seg" role="radiogroup" aria-label="Finalidade" id="fin-seg">
+      <button type="button" role="radio" aria-checked="true" data-fin="venda">Venda</button>
+      <button type="button" role="radio" aria-checked="false" data-fin="aluguel">Aluguel</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-primary" id="btn-audit">Auditar um anúncio</button>
+      <button type="button" class="btn" id="btn-account">
+        <span id="account-label">Entrar</span>
+        <span id="account-badge" class="count-badge" hidden></span>
+      </button>
+      <button type="button" class="btn icon-btn" id="btn-theme" aria-label="Alternar entre tema claro e escuro"></button>
+    </div>
+  </header>
+
+  <div id="demo-note" class="demo-note" hidden>
+    <strong>Dados de demonstração.</strong>
+    Os anúncios e preços desta instalação são sintéticos e não representam o mercado real.
+  </div>
+
+  <main class="page">
+    <form id="filters" class="filters" autocomplete="off" aria-label="Filtros de busca">
+      <div class="field w-bairro">
+        <label for="f-bairro">Bairro</label>
+        <select id="f-bairro" class="select"><option value="">Todos os bairros</option></select>
+      </div>
+      <div class="field w-raio">
+        <label for="f-raio">Raio de busca: <output id="f-raio-out" for="f-raio">só o bairro</output></label>
+        <input id="f-raio" class="range" type="range" min="0" max="10" step="0.5" value="0" disabled aria-describedby="f-raio-hint">
+        <span id="f-raio-hint" class="sr-only">Escolha um bairro para ativar o raio. Zero mostra só o bairro.</span>
+      </div>
+      <div class="field">
+        <span class="lbl" id="lbl-tipo">Tipo</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lbl-tipo" id="f-tipo">
+          <button type="button" role="radio" aria-checked="true" data-tipo="">Todos</button>
+          <button type="button" role="radio" aria-checked="false" data-tipo="apartamento">Apartamento</button>
+          <button type="button" role="radio" aria-checked="false" data-tipo="casa">Casa</button>
+        </div>
+      </div>
+      <div class="field w-area">
+        <span class="lbl" id="lbl-area">Área útil (m²)</span>
+        <div class="pair" role="group" aria-labelledby="lbl-area">
+          <input id="f-amin" class="input" type="number" inputmode="numeric" min="0" max="5000" placeholder="mín." aria-label="Área mínima em metros quadrados">
+          <span aria-hidden="true">a</span>
+          <input id="f-amax" class="input" type="number" inputmode="numeric" min="0" max="5000" placeholder="máx." aria-label="Área máxima em metros quadrados">
+        </div>
+      </div>
+      <div class="field w-sm">
+        <label for="f-quartos">Quartos</label>
+        <select id="f-quartos" class="select">
+          <option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option>
+          <option value="3">3 ou mais</option><option value="4">4 ou mais</option>
+        </select>
+      </div>
+      <div class="field w-sm">
+        <label for="f-vagas">Vagas</label>
+        <select id="f-vagas" class="select">
+          <option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option>
+          <option value="3">3 ou mais</option>
+        </select>
+      </div>
+      <div class="field w-ord">
+        <label for="f-ord">Ordenar por</label>
+        <select id="f-ord" class="select">
+          <option value="oportunidade">Maior oportunidade</option>
+          <option value="desconto">Maior desconto</option>
+          <option value="sobrepreco">Maior sobrepreço</option>
+          <option value="preco_asc">Menor preço</option>
+          <option value="preco_desc">Maior preço</option>
+          <option value="m2_asc">Menor preço por m²</option>
+          <option value="recentes">Mais recentes</option>
+        </select>
+      </div>
+      <div class="filters-actions">
+        <button type="button" class="btn btn-ghost" id="btn-clear">Limpar filtros</button>
+        <button type="button" class="btn" id="btn-save-search">Salvar busca</button>
+      </div>
+    </form>
+
+    <section id="summary" class="summary" aria-label="Resumo dos resultados"></section>
+
+    <div class="view-tabs" role="group" aria-label="Alternar entre lista e mapa" id="view-tabs">
+      <button type="button" class="btn btn-sm" aria-pressed="true" data-view="list">Lista</button>
+      <button type="button" class="btn btn-sm" aria-pressed="false" data-view="map">Mapa</button>
+    </div>
+
+    <div id="workspace" class="workspace" data-view="list">
+      <section id="resultados" class="results" aria-labelledby="results-title" tabindex="-1">
+        <h2 id="results-title" class="sr-only">Anúncios auditados</h2>
+        <div id="cards" class="cards"></div>
+        <div id="list-footer" class="list-footer"></div>
+      </section>
+
+      <aside id="map-pane" class="map-pane" aria-label="Mapa de calor do preço por m²">
+        <div id="map"></div>
+        <div class="map-ui">
+          <div class="seg" role="radiogroup" aria-label="O que o mapa de calor mostra" id="heat-mode">
+            <button type="button" role="radio" aria-checked="true" data-mode="estimated">Valor justo por m²</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="actual">Preço pedido por m²</button>
+          </div>
+        </div>
+        <div id="map-legend" class="map-legend"></div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="drawer" class="drawer" aria-labelledby="drawer-title"></dialog>
+  <dialog id="dlg-audit" class="dialog" aria-labelledby="audit-title"></dialog>
+  <dialog id="dlg-account" class="dialog" aria-labelledby="account-title"></dialog>
+  <dialog id="dlg-save" class="dialog dialog-sm" aria-labelledby="save-title"></dialog>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">O FairRent Audit precisa de JavaScript para mostrar os gráficos e o mapa.</p></noscript>
+  <script type="module" src="/assets/app.js?v=mw8k51xg"></script>
+</body>
+</html>

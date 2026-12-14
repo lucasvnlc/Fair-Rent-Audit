@@ -1,0 +1,67 @@
+# FairRent Audit — stack completa: PostgreSQL/PostGIS + motor de IA + API/frontend.
+#   cp .env.example .env   (edite os segredos)
+#   docker compose up --build
+#   http://localhost:3000
+name: fairrent-audit
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: fairrent
+      POSTGRES_USER: fairrent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # roda só na PRIMEIRA criação do volume (schema + PostGIS)
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fairrent -d fairrent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    # Para inspecionar o banco do host, descomente (só em localhost):
+    # ports: ["127.0.0.1:5432:5432"]
+
+  engine:
+    build: ./engine
+    environment:
+      ENGINE_API_KEY: ${ENGINE_API_KEY:?defina ENGINE_API_KEY no .env}
+      ANOMALY_THRESHOLD_PCT: ${ANOMALY_THRESHOLD_PCT:-10}
+    # Modelos treinados com dados reais: monte-os aqui (o build já traz modelos sintéticos).
+    # volumes: ["./engine/models:/app/models:ro"]
+    restart: unless-stopped
+    # sem `ports`: só a API enxerga o motor, pela rede interna do compose.
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+      engine:
+        condition: service_started   # a API espera o motor sozinha (não trava o boot)
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://fairrent:${POSTGRES_PASSWORD}@db:5432/fairrent
+      ENGINE_URL: http://engine:8000
+      ENGINE_API_KEY: ${ENGINE_API_KEY}
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
+      ADMIN_KEY: ${ADMIN_KEY:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Cookie `Secure` só funciona em HTTPS. Em http://localhost deixe false; atrás de HTTPS use true.
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      TILE_URL: ${TILE_URL:-https://tile.openstreetmap.org/{z}/{x}/{y}.png}
+      AUTO_SEED: "true"            # popula o banco vazio com os dados SINTÉTICOS de demonstração
+      AUTO_AUDIT_ON_BOOT: "true"   # audita no boot os imóveis ainda sem análise
+    ports:
+      - "${PORT:-3000}:3000"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

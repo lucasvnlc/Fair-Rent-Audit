@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "centro",
+  "nome": "Centro",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.5489,
+  "longitude": -46.6388,
+  "raio_m": 1600
+ },
+ {
+  "slug": "pinheiros",
+  "nome": "Pinheiros",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.567,
+  "longitude": -46.692,
+  "raio_m": 1600
+ },
+ {
+  "slug": "vila-madalena",
+  "nome": "Vila Madalena",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.554,
+  "longitude": -46.691,
+  "raio_m": 1440
+ },
+ {
+  "slug": "itaim-bibi",
+  "nome": "Itaim Bibi",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.585,
+  "longitude": -46.677,
+  "raio_m": 1600
+ },
+ {
+  "slug": "moema",
+  "nome": "Moema",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.6,
+  "longitude": -46.667,
+  "raio_m": 1760
+ },
+ {
+  "slug": "vila-mariana",
+  "nome": "Vila Mariana",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.589,
+  "longitude": -46.634,
+  "raio_m": 1920
+ },
+ {
+  "slug": "perdizes",
+  "nome": "Perdizes",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.533,
+  "longitude": -46.678,
+  "raio_m": 1760
+ },
+ {
+  "slug": "higienopolis",
+  "nome": "Higienópolis",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.545,
+  "longitude": -46.658,
+  "raio_m": 1280
+ },
+ {
+  "slug": "tatuape",
+  "nome": "Tatuapé",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.54,
+  "longitude": -46.577,
+  "raio_m": 2080
+ },
+ {
+  "slug": "santana",
+  "nome": "Santana",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.499,
+  "longitude": -46.625,
+  "raio_m": 2080
+ },
+ {
+  "slug": "mooca",
+  "nome": "Mooca",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.558,
+  "longitude": -46.599,
+  "raio_m": 2080
+ },
+ {
+  "slug": "butanta",
+  "nome": "Butantã",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.572,
+  "longitude": -46.712,
+  "raio_m": 2080
+ },
+ {
+  "slug": "lapa",
+  "nome": "Lapa",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.521,
+  "longitude": -46.705,
+  "raio_m": 1920
+ },
+ {
+  "slug": "saude",
+  "nome": "Saúde",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "latitude": -23.62,
+  "longitude": -46.633,
+  "raio_m": 1920
+ }
+]
